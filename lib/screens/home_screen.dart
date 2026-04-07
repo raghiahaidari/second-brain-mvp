@@ -48,13 +48,11 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       isListening = true;
     });
-
     speechService.startListening(onSpeechResult);
   }
 
   void stopListening() {
     speechService.stopListening();
-
     setState(() {
       isListening = false;
     });
@@ -77,8 +75,6 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  // ---------------- UI ----------------
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -86,12 +82,10 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text("Second Brain"),
         centerTitle: true,
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // 🎤 Status
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -103,10 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text(isListening ? "Listening..." : "Tap to speak"),
               ],
             ),
-
             const SizedBox(height: 16),
-
-            // 📝 Text Field
             TextField(
               controller: controller,
               maxLines: 3,
@@ -117,18 +108,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 10),
-
-            // 💾 Save Button
             ElevatedButton(
               onPressed: saveIdea,
               child: const Text("Save Idea"),
             ),
-
             const SizedBox(height: 20),
-
-            // 📋 Ideas List
             Expanded(
               child: ideas.isEmpty
                   ? const Center(child: Text("No ideas yet..."))
@@ -149,8 +134,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-
-      // 🎤 Floating Button
       floatingActionButton: FloatingActionButton(
         onPressed: isListening ? stopListening : startListening,
         child: Icon(isListening ? Icons.stop : Icons.mic),
