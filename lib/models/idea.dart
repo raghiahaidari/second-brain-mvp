@@ -1,27 +1,37 @@
+// lib/models/idea.dart
+
+enum IdeaState { active, archived }
+
 class Idea {
-  final int? id;
-  final String content;
-  final String createdAt;
+  final String id;
+  String text;
+  String notes;
+  IdeaState state;
+  final DateTime createdAt;
+  DateTime updatedAt;
 
   Idea({
-    this.id,
-    required this.content,
+    required this.id,
+    required this.text,
+    this.notes = '',
+    this.state = IdeaState.active,
     required this.createdAt,
+    required this.updatedAt,
   });
 
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'content': content,
-      'createdAt': createdAt,
-    };
-  }
-
-  factory Idea.fromMap(Map<String, dynamic> map) {
+  Idea copyWith({
+    String? text,
+    String? notes,
+    IdeaState? state,
+    DateTime? updatedAt,
+  }) {
     return Idea(
-      id: map['id'],
-      content: map['content'],
-      createdAt: map['createdAt'],
+      id: id,
+      text: text ?? this.text,
+      notes: notes ?? this.notes,
+      state: state ?? this.state,
+      createdAt: createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 }
